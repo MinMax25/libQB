@@ -1,51 +1,52 @@
 # libQB
 
+**English** | [日本語](README.ja.md)
+
 [![License: MIT](https://img.shields.io/badge/License-MIT-blue.svg)](https://github.com/MinMax25/libQB/blob/master/LICENSE.txt)
 [![.NET](https://img.shields.io/badge/.NET-10.0-blueviolet)](https://dotnet.microsoft.com/)
 [![MahApps.Metro](https://img.shields.io/badge/MahApps.Metro-2.4.11-green)](https://github.com/MahApps/MahApps.Metro)
 [![CommunityToolkit.Mvvm](https://img.shields.io/badge/MVVM%20Toolkit-8.4.2-orange)](https://github.com/CommunityToolkit/dotnet)
 
-QBシリーズのWPFアプリケーションで共用するUI・アプリケーション基盤ライブラリです。
-MahApps.MetroとCommunityToolkit.Mvvmを利用し、アプリ固有の機能から独立した共通サービスやWPF拡張を提供します。
+A shared UI and application infrastructure library for WPF applications in the QB series. It uses MahApps.Metro and CommunityToolkit.Mvvm to provide common services and WPF extensions independent of application-specific functionality.
 
-現在のパッケージバージョンは `2.0.0`、Target Frameworkは `net10.0-windows7.0` です。
+The current package version is `2.0.0`, targeting `net10.0-windows7.0`.
 
-## v2.0.0へのアップグレード
+## Upgrading to v2.0.0
 
-v1.x.xからv2.0.0への更新には破壊的変更が含まれます。既存アプリケーションは、パッケージを更新する前に次の変更点を確認してください。
+Upgrading from v1.x.x to v2.0.0 includes breaking changes. Review the following before updating existing applications.
 
-- libQB内蔵のresxと `libQB.Properties` 配下のリソースクラスを廃止しました。
-- `LocalizationManager` はlibQBのResourceManagerを自動登録しなくなりました。必要なResourceManagerは利用側で `RegisterResourceManager` を使用して登録してください。
-- 共通ダイアログとクリアボタンの文言は `DialogTextProvider` から取得します。ローカライズする場合は、利用側で各delegateを設定してください。
+- Built-in resx files and resource classes under `libQB.Properties` have been removed.
+- `LocalizationManager` no longer automatically registers libQB's ResourceManager. Register required resource managers in the consuming application using `RegisterResourceManager`.
+- Common dialog and clear-button text is obtained from `DialogTextProvider`. Configure its delegates in the consuming application for localization.
 
-v1.x.xで `libQB.Properties.Dialog`、`libQB.Properties.Menu`、`libQB.Properties.Hamburger`、`libQB.Properties.Resources` を直接参照しているコードは、そのままではビルドできません。利用側のresxまたは `LocalizationManager`／`DialogTextProvider` を使用する実装へ移行してください。
+Code directly referencing `libQB.Properties.Dialog`, `libQB.Properties.Menu`, `libQB.Properties.Hamburger`, or `libQB.Properties.Resources` in v1.x.x will no longer build unchanged. Migrate to application resx resources or implementations using `LocalizationManager` and `DialogTextProvider`.
 
-また、`libQB.Enums.Languages` と `EnumDisplayTypeConverter` は削除しました。言語選択には利用側で `LanguageInfo`／`LanguagePack` または独自の言語モデルを管理し、`LocalizationManager.SetCulture` でカルチャを切り替えてください。列挙値の `DisplayAttribute.Name` を表示する場合は、利用側でその属性を読むコンバーターを用意してください。ダイアログ文言は `DialogTextProvider` で管理できます。
+`libQB.Enums.Languages` and `EnumDisplayTypeConverter` have also been removed. Manage language selection using `LanguageInfo`, `LanguagePack`, or a custom language model in the consuming application, and switch cultures with `LocalizationManager.SetCulture`. To display an enum's `DisplayAttribute.Name`, provide a converter that reads that attribute. Dialog text can be managed through `DialogTextProvider`.
 
-`IDialogService.ShowSaveFileDialog` および `DialogService.ShowSaveFileDialog` は、第4引数 `suggestedFileName` を追加しました。シグネチャは `(title, filter, path, suggestedFileName)` です。既定ファイル名を指定する場合は第4引数を渡してください。
+`IDialogService.ShowSaveFileDialog` and `DialogService.ShowSaveFileDialog` now have a fourth argument, `suggestedFileName`. The signature is `(title, filter, path, suggestedFileName)`. Pass the fourth argument to specify a default filename.
 
-## 主な機能
+## Features
 
-- MahApps.Metro上の共通メッセージダイアログ
-- Windows標準のファイル／フォルダー選択ダイアログ
-- DIからViewModelを解決するモーダルWindowサービス
-- Undo/Redoの履歴管理とプロパティ変更アクション
-- ResourceManagerと外部resx言語パックを統合するLocalization基盤
-- TOML形式の汎用設定ストア
-- WPF Behavior、添付プロパティ、値コンバーター
-- DI登録意図を表す属性メタデータ
-- Light/Darkテーマを表す共通Enum
+- Common message dialogs based on MahApps.Metro
+- Standard Windows file and folder selection dialogs
+- Modal window service resolving ViewModels through DI
+- Undo/redo history management and property change actions
+- Localization infrastructure integrating ResourceManager and external resx language packs
+- Generic TOML settings store
+- WPF behaviors, attached properties, and value converters
+- Attribute metadata expressing DI registration intent
+- Common enum representing light and dark themes
 
-DIコンテナー、属性のスキャン処理、画面遷移、アプリ固有の設定モデルは含みません。これらは利用側アプリケーションで構成します。
+The DI container, attribute scanning, navigation, and application-specific settings models are not included. Configure these in the consuming application.
 
-## 必要環境
+## Requirements
 
 - .NET SDK 10.0
-- WPFを利用できるWindows環境
+- Windows environment supporting WPF
 
-主なNuGet依存パッケージは次のとおりです。
+Main NuGet dependencies:
 
-| パッケージ | バージョン |
+| Package | Version |
 |---|---:|
 | CommunityToolkit.Mvvm | 8.4.2 |
 | MahApps.Metro | 2.4.11 |
@@ -53,21 +54,21 @@ DIコンテナー、属性のスキャン処理、画面遷移、アプリ固有
 | MahApps.Metro.IconPacks.Material | 6.2.1 |
 | Tomlyn | 2.10.1 |
 
-## ビルド
+## Build
 
 ```powershell
 dotnet restore libQB.sln
 dotnet build libQB.sln
 ```
 
-ビルド時にNuGetパッケージも生成されます。
+A NuGet package is also generated during the build.
 
-## ドキュメント
+## Documentation
 
-- [概要](docs/Overview.md)
-- [アーキテクチャ](docs/Architecture.md)
-- [公開型リファレンス](docs/ClassReference.md)
+- [Overview](docs/Overview.md)
+- [Architecture](docs/Architecture.md)
+- [Public type reference](docs/ClassReference.md)
 
-## ライセンス
+## License
 
-このプロジェクトはMIT Licenseで提供されます。詳細は [LICENSE.txt](https://github.com/MinMax25/libQB/blob/master/LICENSE.txt) を参照してください。
+This project is provided under the MIT License. See [LICENSE.txt](https://github.com/MinMax25/libQB/blob/master/LICENSE.txt) for details.
